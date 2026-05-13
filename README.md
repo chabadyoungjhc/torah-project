@@ -1,4 +1,4 @@
-# Community Torah for Jonathan "Johnny" Ellis A"H
+# Community Torah for Jonathan "Johnny" Ellis A"H 
 
 A donation page with Stripe Checkout integration for the community Sefer Torah project.
 
