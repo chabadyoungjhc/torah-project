@@ -1,0 +1,10 @@
+{
+  "name": "johnny-ellis-torah",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Community Sefer Torah dedication site in memory of Jonathan 'Johnny' Ellis A\"H",
+  "dependencies": {
+    "stripe": "^17.0.0"
+  }
+}

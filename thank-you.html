@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thank You — Community Torah for Johnny Ellis A"H</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --parchment: #f6efe1;
+    --ink: #1d1611;
+    --ink-soft: #463a2b;
+    --gold: #a8821f;
+    --gold-bright: #c9a23a;
+    --burgundy: #6b1f23;
+    --line: #c9b58a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: "Lora", Georgia, serif;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 24px;
+    background-image: radial-gradient(circle at 50% 0%, rgba(200, 162, 58, 0.12) 0, transparent 50%);
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.5; mix-blend-mode: multiply;
+  }
+  .card {
+    position: relative;
+    max-width: 640px; width: 100%;
+    text-align: center;
+    padding: 60px 40px;
+    background: #fffaf0;
+    border: 1px solid var(--gold);
+    box-shadow: 0 20px 60px rgba(40, 28, 12, 0.15);
+  }
+  .ornament { width: 70px; height: 70px; margin: 0 auto 24px; opacity: 0.7; }
+  .besd { font-family: "Frank Ruhl Libre", serif; font-size: 14px; letter-spacing: 0.15em; color: var(--ink-soft); margin-bottom: 28px; }
+  h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  h1 .name {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px 0; color: var(--gold); }
+  .divider .line { width: 60px; height: 1px; background: var(--gold); }
+  p { font-size: 18px; line-height: 1.7; margin-bottom: 18px; color: var(--ink-soft); }
+  p strong { color: var(--ink); }
+  .hebrew { font-family: "Frank Ruhl Libre", serif; font-size: 22px; color: var(--burgundy); margin: 24px 0; font-weight: 500; }
+  .back { display: inline-block; margin-top: 24px; padding: 14px 32px; background: var(--ink); color: var(--parchment); text-decoration: none; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.25s; }
+  .back:hover { background: var(--gold); color: var(--ink); }
+  .contact { margin-top: 32px; font-size: 14px; color: var(--ink-soft); font-style: italic; }
+  .contact a { color: var(--gold); text-decoration: none; font-style: normal; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="ornament" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#a8821f" stroke-width="1.5">
+        <path d="M50 10 L50 90 M30 30 Q50 10 70 30 M25 50 Q50 30 75 50 M30 70 Q50 50 70 70" />
+        <circle cx="50" cy="50" r="38" />
+        <circle cx="50" cy="50" r="2" fill="#a8821f"/>
+      </g>
+    </svg>
+    <div class="besd">ב״ה</div>
+
+    <h1>
+      Thank You
+      <span class="name">For Your Dedication</span>
+    </h1>
+
+    <div class="divider"><span class="line"></span><span>✦</span><span class="line"></span></div>
+
+    <p>Your participation in our Community Torah is deeply appreciated. A confirmation email has been sent to you with your payment receipt.</p>
+
+    <p>Your personalized Torah certificate will be prepared and sent to you shortly. We will also be in touch with the date and details of the Torah's <em>Hachnasat Sefer Torah</em> — the joyous celebration when we welcome the completed scroll into our community.</p>
+
+    <div class="hebrew">יהי רצון שתהיה עליית נשמה לעילוי נשמת יונתן ע״ה</div>
+
+    <p style="font-style: italic;">May the merit of this Torah be an everlasting <em>aliyah</em> for Johnny's neshama and a source of blessing for you and your family.</p>
+
+    <a href="/index.html" class="back">← Return to Home</a>
+
+    <div class="contact">
+      Questions? Contact us at <a href="mailto:director@chabadyounghjc.com">director@chabadyounghjc.com</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Community Torah in Loving Memory of Jonathan "Johnny" Ellis A"H</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --parchment: #f6efe1;
+    --parchment-deep: #ebe1cd;
+    --ink: #1d1611;
+    --ink-soft: #463a2b;
+    --gold: #a8821f;
+    --gold-bright: #c9a23a;
+    --burgundy: #6b1f23;
+    --line: #c9b58a;
+    --shadow: rgba(40, 28, 12, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: "Lora", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(200, 162, 58, 0.06) 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(107, 31, 35, 0.05) 0, transparent 40%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+  }
+  .container { position: relative; z-index: 2; }
+  .hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-ornament { width: 60px; height: 60px; margin-bottom: 32px; opacity: 0.7; }
+  .besd { font-family: "Frank Ruhl Libre", serif; font-size: 14px; letter-spacing: 0.15em; color: var(--ink-soft); margin-bottom: 28px; }
+  .hero-eyebrow { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 22px; color: var(--burgundy); letter-spacing: 0.04em; margin-bottom: 18px; }
+  .hero h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: clamp(40px, 6.5vw, 78px);
+    line-height: 1.05; letter-spacing: -0.01em;
+    max-width: 900px; margin-bottom: 24px;
+  }
+  .hero h1 .name {
+    display: block;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 6px;
+  }
+  .hero-divider { display: flex; align-items: center; gap: 14px; margin: 28px 0 24px; color: var(--gold); }
+  .hero-divider .line { width: 80px; height: 1px; background: var(--gold); }
+  .hero-tagline { font-family: "Cormorant Garamond", serif; font-size: clamp(20px, 2.2vw, 26px); font-style: italic; color: var(--ink-soft); max-width: 640px; line-height: 1.5; }
+  .scroll-cue { margin-top: 56px; font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); opacity: 0.7; }
+
+  section.block { padding: 100px 24px; border-bottom: 1px solid var(--line); }
+  .inner { max-width: 1100px; margin: 0 auto; }
+  .narrow { max-width: 720px; margin: 0 auto; }
+  .section-eyebrow { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 18px; color: var(--burgundy); letter-spacing: 0.08em; text-align: center; margin-bottom: 16px; }
+  .section-title { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.1; text-align: center; margin-bottom: 14px; }
+  .section-sub { text-align: center; color: var(--ink-soft); font-style: italic; font-family: "Cormorant Garamond", serif; font-size: 22px; margin-bottom: 56px; }
+
+  .why p { margin-bottom: 22px; font-size: 18px; }
+  .why p.lead { font-family: "Cormorant Garamond", serif; font-size: 26px; line-height: 1.5; text-align: center; color: var(--ink); margin-bottom: 40px; }
+  .pullquote { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 28px; line-height: 1.4; text-align: center; color: var(--burgundy); margin: 48px auto; padding: 24px 40px; max-width: 720px; position: relative; }
+  .pullquote::before, .pullquote::after { content: ""; display: block; width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+  .pullquote::before { margin-bottom: 24px; }
+  .pullquote::after  { margin-top: 24px; }
+  .signature { margin-top: 48px; text-align: center; font-family: "Cormorant Garamond", serif; }
+  .signature .with { font-style: italic; color: var(--ink-soft); font-size: 18px; }
+  .signature .name { font-size: 26px; font-weight: 600; margin-top: 6px; }
+  .signature .role { font-size: 17px; color: var(--ink-soft); margin-top: 4px; }
+
+  .dedication { background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%); }
+  .dedication-intro { text-align: center; max-width: 680px; margin: 0 auto 56px; font-size: 18px; color: var(--ink-soft); }
+  .ded-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .ded-card { background: var(--parchment); border: 1px solid var(--line); padding: 28px 24px 24px; cursor: pointer; transition: all 0.25s ease; position: relative; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset; }
+  .ded-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+  .ded-card.selected { border-color: var(--gold); background: #fffaf0; box-shadow: 0 0 0 2px var(--gold) inset, 0 8px 24px var(--shadow); }
+  .ded-card.reserved { opacity: 0.55; cursor: not-allowed; }
+  .ded-card.reserved:hover { transform: none; border-color: var(--line); box-shadow: none; }
+  .ded-tier { font-family: "Cormorant Garamond", serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .ded-name { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1.2; }
+  .ded-hebrew { font-family: "Frank Ruhl Libre", serif; font-size: 18px; color: var(--ink-soft); }
+  .ded-price { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; color: var(--burgundy); margin-top: 6px; }
+  .ded-price.per { font-size: 18px; color: var(--ink-soft); font-style: italic; font-weight: 500; }
+  .ded-reserved-flag { position: absolute; top: 12px; right: 12px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 8px; }
+  .qty-row { display: none; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .ded-card.selected.has-qty .qty-row { display: flex; }
+  .qty-row button { width: 28px; height: 28px; border: 1px solid var(--gold); background: var(--parchment); color: var(--ink); cursor: pointer; font-family: serif; font-size: 18px; line-height: 1; }
+  .qty-row button:hover { background: var(--gold); color: var(--parchment); }
+  .qty-row input { width: 56px; text-align: center; border: 1px solid var(--line); padding: 4px; font-family: inherit; background: var(--parchment); }
+  .qty-row span { font-size: 13px; color: var(--ink-soft); }
+
+  .payment { background: var(--parchment); }
+  form { max-width: 720px; margin: 0 auto; }
+  .field-group { margin-bottom: 28px; }
+  label { display: block; font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; font-weight: 600; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--parchment);
+    font-family: "Lora", serif; font-size: 16px; color: var(--ink);
+    transition: border 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(168, 130, 31, 0.15); }
+  textarea { resize: vertical; min-height: 100px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+  .summary-box { background: #fffaf0; border: 1px solid var(--gold); padding: 24px 28px; margin-bottom: 36px; }
+  .summary-box h3 { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; margin-bottom: 12px; color: var(--burgundy); }
+  .summary-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .summary-line:last-child { border-bottom: none; }
+  .summary-total { display: flex; justify-content: space-between; padding-top: 14px; margin-top: 8px; border-top: 2px solid var(--ink); font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; }
+  .summary-empty { text-align: center; color: var(--ink-soft); font-style: italic; padding: 12px 0; }
+  .submit-btn { display: block; width: 100%; background: var(--ink); color: var(--parchment); border: 1px solid var(--ink); padding: 18px; font-family: "Cormorant Garamond", serif; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; margin-top: 8px; }
+  .submit-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+  .secure-note { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 18px; font-style: italic; }
+  .total-bar { display: flex; align-items: center; justify-content: center; gap: 24px; background: var(--ink); color: var(--parchment); padding: 16px 24px; font-family: "Cormorant Garamond", serif; box-shadow: 0 -2px 12px rgba(0,0,0,0.2); position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; }
+  .total-bar .label { letter-spacing: 0.15em; text-transform: uppercase; font-size: 13px; opacity: 0.7; }
+  .total-bar .amount { font-size: 26px; font-weight: 600; color: var(--gold-bright); }
+  .total-bar .items { font-size: 13px; opacity: 0.7; font-style: italic; }
+  .total-bar a { color: var(--parchment); border: 1px solid var(--gold); padding: 8px 20px; text-decoration: none; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.2s; }
+  .total-bar a:hover { background: var(--gold); color: var(--ink); }
+
+  footer { padding: 50px 24px 40px; text-align: center; background: var(--ink); color: var(--parchment); }
+  footer .org { font-family: "Cormorant Garamond", serif; font-size: 22px; margin-bottom: 8px; }
+  footer .meta { font-size: 14px; opacity: 0.7; line-height: 1.8; }
+  footer a { color: var(--gold-bright); text-decoration: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 1s ease both; }
+  .hero .besd { animation-delay: 0.1s; }
+  .hero-eyebrow { animation-delay: 0.25s; }
+  .hero h1 { animation-delay: 0.4s; }
+  .hero-divider { animation-delay: 0.6s; }
+  .hero-tagline { animation-delay: 0.75s; }
+  .scroll-cue { animation-delay: 1s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <svg class="hero-ornament" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#a8821f" stroke-width="1.5">
+        <path d="M50 10 L50 90 M30 30 Q50 10 70 30 M25 50 Q50 30 75 50 M30 70 Q50 50 70 70" />
+        <circle cx="50" cy="50" r="38" />
+        <circle cx="50" cy="50" r="2" fill="#a8821f"/>
+      </g>
+    </svg>
+    <div class="besd">ב״ה</div>
+    <div class="hero-eyebrow">A Community Sefer Torah</div>
+    <h1>
+      In Loving Memory of
+      <span class="name">Jonathan "Johnny" Ellis</span>
+      <span style="font-family: 'Frank Ruhl Libre', serif; font-size: 0.5em; color: var(--ink-soft); font-style: normal; display: block; margin-top: 12px;">ע״ה</span>
+    </h1>
+    <div class="hero-divider">
+      <span class="line"></span><span>✦</span><span class="line"></span>
+    </div>
+    <p class="hero-tagline">
+      One letter at a time, we are writing a new chapter in Jewish history — and forever inscribing Johnny's memory into the eternal words of Torah.
+    </p>
+    <div class="scroll-cue">Scroll to learn more</div>
+  </header>
+
+  <section class="block why" id="why">
+    <div class="inner narrow">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Why We Are Writing This Torah</h2>
+      <p class="section-sub">A tribute that lives forever</p>
+      <p class="lead">Dear Community Members and Friends,</p>
+      <p>Our community has lost a dear soul. Johnny Ellis was a son, a friend, and a cherished member of our extended family — a young man whose warmth, humor, and generosity of spirit touched everyone who knew him. To memorialize a life is one thing; to give that memory a permanent home inside the very words our people have lived by for over three thousand years is something else entirely.</p>
+      <p>That is why we have undertaken to write a brand new <em>Sefer Torah</em> in Johnny's memory — a Torah that will be used at our gatherings, our simchas, our shiurim, and at the moments in life when our community needs the comfort and clarity that only Torah can provide.</p>
+      <p class="pullquote">A new Torah scroll is a sign of a vibrant and flourishing community brimming with Jewish pride — and an eternal merit for the neshama of the one in whose memory it is written.</p>
+      <p>The Talmud teaches that the final mitzvah of the 613 commandments is for every Jew to acquire a portion in a Torah scroll <em>(Devarim 31:19)</em>. Until now, this has been a difficult mitzvah to fulfill personally. Through this Community Torah project, every member of our community — and every friend of Johnny's — can take part. Each letter, each word, each verse, each parsha can be dedicated in honor of someone you love, or in loving memory of someone you have lost.</p>
+      <p>The mitzvah of writing a Torah connects us all, one letter at a time, uniting us as <em>one people</em>. We warmly invite your participation in this sacred undertaking. May the merit of this Torah be an everlasting <em>aliyah</em> for Johnny's neshama, a source of strength for his family, and a wellspring of blessing for our entire community.</p>
+      <div class="signature">
+        <div class="with">With appreciation and blessings,</div>
+        <div class="name">Rabbi Shmully Levitin</div>
+        <div class="role">Chabad Young Professionals of Hoboken &amp; Jersey City</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dedication" id="dedications">
+    <div class="inner">
+      <div class="section-eyebrow">Be Part of It</div>
+      <h2 class="section-title">Dedication Opportunities</h2>
+      <p class="section-sub">Choose your portion in the Torah</p>
+      <p class="dedication-intro">Select one or more dedications below. Every participant will receive a personalized Torah certificate with their name and dedication. Larger selections include and encompass everything beneath them — a Parsha dedication includes all of its verses, words, and letters within.</p>
+      <div class="ded-grid" id="dedGrid"></div>
+    </div>
+  </section>
+
+  <section class="block payment" id="payment">
+    <div class="inner">
+      <div class="section-eyebrow">Complete Your Dedication</div>
+      <h2 class="section-title">Your Information</h2>
+      <p class="section-sub">All participants receive a personalized Torah certificate</p>
+      <form id="dedForm">
+        <div class="summary-box">
+          <h3>Your Selection</h3>
+          <div id="summaryLines">
+            <div class="summary-empty">No dedications selected yet — choose from the options above</div>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summaryTotal">$0</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Dedication is in honor of / in memory of</label>
+          <input type="text" name="dedicationFor" placeholder="e.g., In loving memory of Jonathan Ellis, A״H" required />
+        </div>
+        <div class="row-2">
+          <div class="field-group"><label>First Name</label><input type="text" name="firstName" required /></div>
+          <div class="field-group"><label>Last Name</label><input type="text" name="lastName" required /></div>
+        </div>
+        <div class="row-2">
+          <div class="field-group"><label>Email</label><input type="email" name="email" required /></div>
+          <div class="field-group"><label>Phone Number</label><input type="tel" name="phone" /></div>
+        </div>
+        <div class="field-group">
+          <label>Mailing Address</label>
+          <input type="text" name="address" placeholder="Street address, City, State, Zip" />
+        </div>
+        <div class="field-group">
+          <label>Additional Notes (optional)</label>
+          <textarea name="notes" placeholder="Hebrew name of the honoree, parents' names for the certificate, or any other details..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Continue to Secure Payment</button>
+        <p class="secure-note">🔒 Payments processed securely through Stripe. You will be redirected to Stripe's secure checkout page to complete payment.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="total-bar" id="totalBar" style="display: none;">
+    <span class="label">Your Dedication</span>
+    <span class="amount" id="stickyAmount">$0</span>
+    <span class="items" id="stickyItems"></span>
+    <a href="#payment">Complete Dedication →</a>
+  </div>
+
+  <footer>
+    <div class="org">Chabad Young Professionals of Hoboken &amp; Jersey City</div>
+    <div class="meta">
+      For questions or to discuss dedication opportunities, please contact us at<br/>
+      <a href="mailto:director@chabadyounghjc.com">director@chabadyounghjc.com</a><br/><br/>
+      <em>May the merit of this Torah be an everlasting aliyah for the neshama of Yonatan ben [____] ע״ה</em>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const dedications = [
+    { id: "crown",      tier: "Premier",  name: "Silver Crown",      hebrew: "Keter",           price: 18000 },
+    { id: "eitz",       tier: "Premier",  name: "Eitz Chayim",       hebrew: "Trees of Life",   price: 10018 },
+    { id: "breastplate",tier: "Premier",  name: "Breastplate",       hebrew: "Choshen",         price: 7200  },
+    { id: "chumash",    tier: "Major",    name: "Book of the Torah", hebrew: "Chumash",         price: 5400  },
+    { id: "section",    tier: "Major",    name: "Special Section",   hebrew: "Parsha Mefurash", price: 3600  },
+    { id: "yad",        tier: "Major",    name: "Torah Pointer",     hebrew: "Yad",             price: 2540  },
+    { id: "chazak",     tier: "Honor",    name: "Chazak",            hebrew: "Strength",        price: 1800  },
+    { id: "parsha",     tier: "Honor",    name: "Torah Portion",     hebrew: "Parsha",          price: 1018  },
+    { id: "aliya",      tier: "Honor",    name: "Aliya",             hebrew: "Going Up",        price: 770   },
+    { id: "verse",      tier: "Family",   name: "A Verse",           hebrew: "Pasuk",           price: 540   },
+    { id: "word",       tier: "Family",   name: "A Word",            hebrew: "Milah",           price: 360, perUnit: true },
+    { id: "letter",     tier: "Family",   name: "A Letter",          hebrew: "Os",              price: 118, perUnit: true },
+  ];
+
+  const selected = {};
+  const grid = document.getElementById("dedGrid");
+
+  dedications.forEach(d => {
+    const card = document.createElement("div");
+    card.className = "ded-card" + (d.perUnit ? " has-qty" : "");
+    card.dataset.id = d.id;
+    card.innerHTML = `
+      <div class="ded-tier">${d.tier}</div>
+      <div class="ded-name">${d.name}</div>
+      <div class="ded-hebrew">${d.hebrew}</div>
+      <div class="ded-price ${d.perUnit ? 'per' : ''}">$${d.price.toLocaleString()}${d.perUnit ? ' each' : ''}</div>
+      ${d.perUnit ? `
+        <div class="qty-row">
+          <button type="button" onclick="adjust('${d.id}', -1, event)">−</button>
+          <input type="number" min="1" value="1" id="qty-${d.id}" onclick="event.stopPropagation()" oninput="setQty('${d.id}', this.value)" />
+          <button type="button" onclick="adjust('${d.id}', 1, event)">+</button>
+          <span>${d.name.toLowerCase()}s</span>
+        </div>` : ''}
+    `;
+    card.addEventListener("click", () => toggle(d.id));
+    grid.appendChild(card);
+  });
+
+  function toggle(id) {
+    const d = dedications.find(x => x.id === id);
+    const card = document.querySelector(`.ded-card[data-id="${id}"]`);
+    if (selected[id]) { delete selected[id]; card.classList.remove("selected"); }
+    else { selected[id] = d.perUnit ? parseInt(document.getElementById(`qty-${id}`)?.value || 1, 10) : 1; card.classList.add("selected"); }
+    updateSummary();
+  }
+  function adjust(id, delta, e) {
+    e.stopPropagation();
+    const input = document.getElementById(`qty-${id}`);
+    let v = parseInt(input.value, 10) + delta;
+    if (v < 1) v = 1;
+    input.value = v;
+    if (selected[id]) selected[id] = v;
+    updateSummary();
+  }
+  function setQty(id, val) {
+    let v = parseInt(val, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    document.getElementById(`qty-${id}`).value = v;
+    if (selected[id]) selected[id] = v;
+    updateSummary();
+  }
+  function updateSummary() {
+    const lines = document.getElementById("summaryLines");
+    const totalEl = document.getElementById("summaryTotal");
+    const bar = document.getElementById("totalBar");
+    const stickyAmt = document.getElementById("stickyAmount");
+    const stickyItems = document.getElementById("stickyItems");
+    const entries = Object.entries(selected);
+    let total = 0, itemCount = 0;
+    if (entries.length === 0) {
+      lines.innerHTML = '<div class="summary-empty">No dedications selected yet — choose from the options above</div>';
+      bar.style.display = "none";
+    } else {
+      lines.innerHTML = entries.map(([id, qty]) => {
+        const d = dedications.find(x => x.id === id);
+        const sub = d.price * qty;
+        total += sub; itemCount += qty;
+        const label = d.perUnit ? `${d.name} × ${qty}` : d.name;
+        return `<div class="summary-line"><span>${label}</span><span>$${sub.toLocaleString()}</span></div>`;
+      }).join("");
+      bar.style.display = "flex";
+    }
+    totalEl.textContent = "$" + total.toLocaleString();
+    stickyAmt.textContent = "$" + total.toLocaleString();
+    stickyItems.textContent = entries.length === 1 && itemCount === 1 ? "1 dedication" : `${itemCount} item${itemCount === 1 ? '' : 's'}`;
+  }
+
+  // ─── Stripe Checkout submission ──────────────────────
+  document.getElementById("dedForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+
+    if (Object.keys(selected).length === 0) {
+      alert("Please select at least one dedication option above before continuing.");
+      document.getElementById("dedications").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Redirecting to secure payment...";
+
+    const fd = new FormData(e.target);
+    const payload = {
+      dedicationFor: fd.get("dedicationFor"),
+      firstName:     fd.get("firstName"),
+      lastName:      fd.get("lastName"),
+      email:         fd.get("email"),
+      phone:         fd.get("phone"),
+      address:       fd.get("address"),
+      notes:         fd.get("notes"),
+      dedications:   Object.entries(selected).map(([id, qty]) => {
+        const d = dedications.find(x => x.id === id);
+        return { id, name: d.name, hebrew: d.hebrew, price: d.price, qty };
+      }),
+    };
+
+    try {
+      const res = await fetch("/api/create-checkout", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || "Checkout failed");
+      window.location = data.url; // → Stripe-hosted checkout
+    } catch (err) {
+      alert("Sorry, something went wrong: " + err.message + "\n\nPlease try again or contact us directly.");
+      btn.disabled = false;
+      btn.textContent = "Continue to Secure Payment";
+    }
+  });
+</script>
+</body>
+</html>
